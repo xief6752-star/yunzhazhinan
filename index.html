@@ -32,6 +32,15 @@
     </header>
 
     <main id="top">
+      <div class="ad-banner">
+        <div class="ad-banner-content">
+          <span class="ad-label">推荐</span>
+          <p class="ad-text">云图机场 · 高速稳定的网络方案</p>
+          <a href="https://yt.ytoo.online/ytouo/712c8bc33fe389b539060ec31889794f" class="ad-link" target="_blank" rel="noopener noreferrer">了解更多 ↗</a>
+          <button class="ad-close" aria-label="关闭广告">×</button>
+        </div>
+      </div>
+
       <section class="hero shell">
         <div class="hero-copy">
           <div class="eyebrow"><span class="eyebrow-dot"></span> 服务器与网络服务 · 演示站点</div>
@@ -157,6 +166,23 @@
       <div class="search-hint" id="search-hint">热门入口</div><div class="search-results" id="search-results"></div><div class="search-foot">输入关键词以搜索本站内容</div>
     </dialog>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script>
+      // 广告条关闭功能
+      const adBanner = document.querySelector('.ad-banner');
+      const adClose = document.querySelector('.ad-close');
+
+      if (adClose && adBanner) {
+        adClose.addEventListener('click', function() {
+          adBanner.style.display = 'none';
+          localStorage.setItem('ad-banner-closed', 'true');
+        });
+
+        // 检查是否之前关闭过
+        if (localStorage.getItem('ad-banner-closed') === 'true') {
+          adBanner.style.display = 'none';
+        }
+      }
+    </script>
     <script src="app.js"></script>
   </body>
 </html>
